@@ -4,6 +4,7 @@
 import sys
 import time
 import argparse
+import select
 from datetime import datetime
 
 
@@ -64,7 +65,6 @@ def run_person(name, seconds):
             sys.stdout.flush()
 
         # Non-blocking key check via select
-        import select
         r, _, _ = select.select([sys.stdin], [], [], 0.2)
         if r:
             sys.stdin.readline()
